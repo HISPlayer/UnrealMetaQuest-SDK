@@ -2,7 +2,7 @@
 
 ### Version 3.1.0
 ##### December 1, 2026
-- [Improvement] Improvement of software robustness.
+- [**Improvement**] Improvement of software robustness.
 
 ### Version 3.0.0
 ##### Oct 27, 2026

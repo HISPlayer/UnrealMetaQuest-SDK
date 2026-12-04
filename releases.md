@@ -1,5 +1,10 @@
 # HISPlayer Meta Quest SDK Release Notes
 
+### Version 3.1.0
+##### December 7, 2026
+- [**Added**] Download and offline playback support for HLS/DASH, DRM, Progressive Download contents.
+- [**Improvement**] Improvement of software robustness.
+
 ### Version 3.0.0
 ##### Oct 27, 2026
 - [**Added**] HISPlayerXRLayerProperties to support DRM Level 1 and direct rendering improvement to Android surface.

@@ -3,6 +3,7 @@
 - [HISPlayer API](/hisplayer-api.md)
 - [XR Video Layer](/xr-video-layer.md)
 - [Playing Local Files](/local-files.md)
+- [Download Video Content](/download_content.md)
 - [DRM](/DRM.md)
 - [Stereoscopic](/stereoscopic.md)
 - [Ambisonic](/ambisonic.md)

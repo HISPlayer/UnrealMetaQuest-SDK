@@ -195,15 +195,15 @@ The HISPlayer VR Sample default UE version is 5.5. If you want to update it to a
 Open `HISPlayerVRSample.uproject`.
 
 ### Available Levels
-Once the project is opened, you should be inside the `MainMenuLevel` map. You can select other levels from `Content Browser > HISPlayerResources > Levels`:
-- `MainMenuLevel`
-- `HISPlayerVR180StereoscopicLevel`
-- `HISPlayerVR360Level`
-- `HISPlayerVRLevel`
-- `HISPlayerVRLevelMultistream`
-- `HISPlayerVRStereoscopicLevel`
-- `HISPlayerVRAmbisonicLevel`
-- `HISPlayerVRDRML1Level`
+Once the project is opened, you should be inside the `MainMenuLevel` map. You can select other levels from `Content Browser > HISPlayerResources > Levels` and please input your **license key** for each level:
+- `MainMenuLevel`. Input **license key** in `BP_Menu`.
+- `HISPlayerVR180StereoscopicLevel`. Input **license key** in `BP_HISPlayer`.
+- `HISPlayerVR360Level`. Input **license key** in `BP_HISPlayer`.
+- `HISPlayerVRLevel`. Input **license key** in `BP_HISPlayer`.
+- `HISPlayerVRLevelMultistream`. Input **license key** in `BP_HISPlayer`.
+- `HISPlayerVRStereoscopicLevel`. Input **license key** in `BP_HISPlayer`.
+- `HISPlayerVRAmbisonicLevel`. Input **license key** in `BP_HISPlayer`.
+- `HISPlayerVRDRML1Level`. Input **license key** in `BP_HISPlayer`.
 
 <p align="center">
   <img 

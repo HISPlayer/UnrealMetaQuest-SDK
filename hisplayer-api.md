@@ -72,6 +72,11 @@ The following public APIs are provided by **HISPlayerTypes**.
 ## Functions
 Use the following UFunctions in your blueprint or script to make your custom HISPlayer implementation.
 
+#### static void SetLogLevel(HISPlayerLogLevel logLevel) // HISPlayer Set Log Level
+Set the HISPlayer log level. Messages below the selected level are not printed, and `NONE` disables all log messages.
+It can be called at any time, and it does not require `BeginPlay`.
+  * **Param1**: The log level. See `HISPlayerLogLevel`.
+
 #### static void BeginPlay(int numStreams) // HISPlayer BeginPlay
 Pre-initialize HISPlayer. You must call this function on BeginPlay before the SetUp.
   * **Param1**: The number of streams to instantiate.
@@ -265,3 +270,60 @@ Additionally, playback control operations are synchronized across all linked str
 
 #### static void StopSynchronization() // HISPlayer Stop Synchronization
 Stop all active stream synchronizations. *(SDK v2.11.0.1 and above)*
+
+## Offline Download Functions
+Use the following UFunctions to download content for offline playback. The downloader is application-wide (not tied to a stream index), and the content URL is the download identifier. Please refer to [Download Video Content](./download_content.md) for the full flow.
+
+#### static void SetupDownloader(const FString& licenseKey) // HISPlayer Setup Downloader
+Initialize the HISPlayer downloader. It is necessary to call this function before using any other download function. The license key is checked in the background: poll **GetDownloaderError** for the result.
+  * **Param1**: HISPlayer license key.
+
+#### static void DownloadAdaptiveStream(const FString& url, const FString& mimeType, const FString& audioLanguages, const FString& subtitleLanguages, int maxWidth, int maxHeight) // HISPlayer Download Adaptive Stream
+Download an adaptive (HLS/DASH) stream for offline playback. Only one bitrate track is downloaded: the highest one that meets **maxWidth** and **maxHeight**.
+  * **Param1**: Manifest URL (HLS .m3u8 / DASH .mpd). It is also the download identifier.
+  * **Param2**: MIME type hint (e.g. application/x-mpegURL, application/dash+xml). *(Optional, may be empty)*
+  * **Param3**: Comma-separated audio language tags (e.g. "en,ko"). Empty or "ALL" downloads all audio languages.
+  * **Param4**: Comma-separated subtitle language tags. Empty or "ALL" downloads all subtitle languages.
+  * **Param5**: Maximum video width. 0 means no limit.
+  * **Param6**: Maximum video height. 0 means no limit.
+
+#### static void DownloadAdaptiveStreamWithDRM(const FString& url, const FString& mimeType, const FString& audioLanguages, const FString& subtitleLanguages, int maxWidth, int maxHeight, const FString& keyServerURI, const FString& tokenKey, const FString& tokenValue, bool useDRML1) // HISPlayer Download Adaptive Stream With DRM
+Download an adaptive (HLS/DASH) stream protected by Widevine DRM for offline playback, together with a persistable offline licence. Downloading the same URL again replaces the existing download, including its offline licence and security level.
+  * **Param1-6**: Same as **DownloadAdaptiveStream**.
+  * **Param7**: Widevine license server URI.
+  * **Param8**: License request header name. *(Optional, may be empty)*
+  * **Param9**: License request header value. *(Optional, may be empty)*
+  * **Param10**: Widevine security level of the offline licence: true for the device default (L1), false to force L3. Pass the same value used for online playback. Content downloaded with L1 is played offline through the [XR Video Layer](./xr-video-layer.md). Widevine L1 offline licences are not restored reliably on some devices (Meta Quest included): use false there.
+
+#### static void DownloadProgressive(const FString& url) // HISPlayer Download Progressive
+Download a progressive content (MP4 and similar) for offline playback.
+  * **Param1**: Content URL. It is also the download identifier.
+
+#### static void RemoveDownload(const FString& url) // HISPlayer Remove Download
+Remove a downloaded content (its files and its download record). If the download has an offline DRM licence, the licence is released as well. It does not need the license server, so it also works offline.
+  * **Param1**: The URL used when the download was requested.
+
+#### static TArray<FString> GetCompletedDownloads() // HISPlayer Get Completed Downloads
+Get the URLs of all completed downloads.
+  * **Return**: Array of URLs of the completed downloads.
+
+#### static TArray<FString> SyncDownloads() // HISPlayer Sync Downloads
+Reconcile the download database with the files on the device, removing the records whose files are missing (e.g. deleted manually).
+  * **Return**: Array of URLs of the removed records.
+
+#### static void ClearAllDownloads() // HISPlayer Clear All Downloads
+Delete all downloaded files and reset the download database. It does not need the license server, so it also works offline.
+
+#### static int GetDownloadState(const FString& url) // HISPlayer Get Download State
+Get the state of a download, for UI polling.
+  * **Param1**: The URL used when the download was requested.
+  * **Return**: 0 Queued, 1 Stopped, 2 Downloading, 3 Completed, 4 Failed, 5 Removing, 7 Restarting, or -1 if there is no such download.
+
+#### static float GetDownloadPercent(const FString& url) // HISPlayer Get Download Percent
+Get the download progress of a download, for UI polling.
+  * **Param1**: The URL used when the download was requested.
+  * **Return**: Percent downloaded [0..100], or -1 if unknown or there is no such download.
+
+#### static int GetDownloaderError() // HISPlayer Get Downloader Error
+Get the last license error of the downloader. **SetupDownloader** and the download functions check the license in the background, so poll this function after calling them. Reading the error clears it. These errors are not sent to the players: a failed check of the downloader does not close a player.
+  * **Return**: The HISPlayerError code (e.g. 3 License not found, 99 Network failed), or -1 if there was none since the previous call.

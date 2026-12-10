@@ -35,9 +35,6 @@ The **useDRML1** parameter selects the Widevine security level of the offline li
 * **L1**: the content is played offline through the [XR Video Layer](./xr-video-layer.md). The SDK selects the protected layer automatically for content downloaded with L1.
 * **L3**: the content can be played offline with or without the XR Video Layer.
 
-> [!NOTE]
-> Widevine L1 offline licences are not restored reliably on some devices, Meta Quest included. On these devices, set **useDRML1** to `false` (L3) for downloads.
-
 A content URL can hold only one download. If you download the same URL again, for example with another security level, the new download replaces the existing one.
 
 #### Select Audio and Subtitle Tracks

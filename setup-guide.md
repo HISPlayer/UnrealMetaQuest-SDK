@@ -180,10 +180,10 @@ Make sure that you have clicked **Configure Android Settings**.
 
 ## HISPlayer VR Sample
 ### Download the Sample
-Please, download the sample here: [**HISPlayer VR Sample**](https://downloads.hisplayer.com/Unreal/Quest/HISPlayerVRSample_v2.0.0.zip) (no need to download it if you have received it in the email).
+Please, download the sample here: [**HISPlayer VR Sample**](https://downloads.hisplayer.com/Unreal/Quest/HISPlayerVRSample_v2.2.0.zip) (no need to download it if you have received it in the email).
 
 ### Import HISPlayer SDK
-Please use HISPlayer SDK v3.0.0-xr and above with **Vulkan** support.
+Please use HISPlayer SDK v3.1.0-xr and above with **Vulkan** support.
 
 If you have not imported HISPlayer SDK yet, please follow the [Setup Guide](./setup-guide.md).
 Extract the SDK from the .zip file, copy the `HISPlayer` folder and paste into the `HISPlayerVRSample\Plugins` directory.
@@ -195,7 +195,8 @@ The HISPlayer VR Sample default UE version is 5.5. If you want to update it to a
 Open `HISPlayerVRSample.uproject`.
 
 ### Available Levels
-Once the project is opened, you should be inside the `HISPlayerVRLevel` map. You can select other levels from `Content Browser > HISPlayerResources > Levels`:
+Once the project is opened, you should be inside the `MainMenuLevel` map. You can select other levels from `Content Browser > HISPlayerResources > Levels`:
+- `MainMenuLevel`
 - `HISPlayerVR180StereoscopicLevel`
 - `HISPlayerVR360Level`
 - `HISPlayerVRLevel`
@@ -212,14 +213,31 @@ Once the project is opened, you should be inside the `HISPlayerVRLevel` map. You
   />
 </p>
 
+`MainMenuLevel` is a scene for downloading content and playing it offline. When a media item is selected, the project moves to the `HISPlayerVRLevel`, `HISPlayerVR180StereoscopicLevel` or `HISPlayerVR360Level` scene and plays the content. The target scene is determined by `Screen Type`.
+
+If the selected content has already been downloaded, it is played in offline mode.
+
+The test content list is defined at `Content Browser > HISPlayerResources > Contents > TestContents`.
+
+<p align="center">
+  <img width="670" alt="image" src="images/testContents.png" />
+</p>
+
+You can modify the content list by editing its entries.
+
+<p align="center">
+  <img width="900" alt="image" src="images/testContentsDetail.png" />
+</p>
+
 For scenes `HISPlayerVR360Level` and `HISPlayerVR180StereoscopicLevel`, the meshes `SM_HISPlayer_Sphere` and `SM_HISPlayer_180Sphere` are used as actors to render the videos. These actors are attached to `BP_HISPlayer`.
 
 <p align="center">
-  <img width="670" height="427" alt="image" src="https://github.com/user-attachments/assets/274a5a0e-11c6-4bad-9b25-8d8b9ca5618d" />
+  <img width="500" alt="image" src="https://github.com/user-attachments/assets/274a5a0e-11c6-4bad-9b25-8d8b9ca5618d" />
 </p>
 
 ### Sample Description
 The HISPlayer VR Sample is made based on the Unreal Engine [Virtual Reality Template](https://dev.epicgames.com/documentation/en-us/unreal-engine/vr-template-in-unreal-engine?application_version=5.3)
+
 
 The important UI components are located in `HISPlayerVRSample\Content\HISPlayerResources\UI`:
 - `HISPlayer_UI.uasset`: Widget Blueprint of the video playback control UI
